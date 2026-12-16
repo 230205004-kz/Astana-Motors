@@ -1,0 +1,30 @@
+{
+ "pair1": {
+  "n_on_time": 581,
+  "n_late": 137,
+  "mean_on_time": 70.3,
+  "mean_late": 59.7,
+  "diff_pp": 10.5,
+  "ci_low": 7.6,
+  "ci_high": 13.5,
+  "t": 7.12,
+  "p_welch": 1.3266282772339085e-11,
+  "p_mw": 3.145326177163781e-10,
+  "cohen_d": 0.61,
+  "adj_effect_pp": -8.9
+ },
+ "pair2": {
+  "rates": {
+   "Changan": 17.3,
+   "Chery": 12.2,
+   "Haval": 15.3
+  },
+  "chi2": 2.66,
+  "dof": 2,
+  "p": 0.26454719055633197,
+  "cramer_v": 0.06,
+  "n": 765
+ },
+ "rows_clean": 1428,
+ "rows_raw": 1446
+}

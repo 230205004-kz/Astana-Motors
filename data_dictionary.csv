@@ -1,0 +1,17 @@
+column,meaning,type,unit,allowed_range,missing_code
+record_id,Unique code of one brand-shift record (anonymous),text,none,AMM-000001 to AMM-001446,none
+date,Calendar date of the shift,date,YYYY-MM-DD,2025-09-16 to 2026-06-30 (Mon-Sat),none
+day_of_week,Weekday name of the date,category,none,Monday to Saturday,none
+shift,Scheduled shift number,category,none,1 or 2,none
+brand,Brand assembled in the record,category,none,Chery / Haval / Changan,none
+body_type,Body type of the brand's line (simulated attribute),category,none,crossover / SUV / sedan,none
+shift_run,Did this shift actually run?,binary,0/1,0 or 1,none
+planned_cars,Planned cars for this brand and shift,number,cars,50 to 80,none
+cars_assembled,Cars assembled in the record (0 if shift did not run),number,cars,0 to 2 x planned_cars,NA (impossible values set to NA)
+parts_delay_days,Days the last inbound parts kit arrived late versus schedule (0 = on time),number,days,0 to 10,NA (also NA when shift did not run; raw uses -999)
+line_stop_min,Minutes the line was stopped during the shift,number,minutes,0 to 480,NA (not applicable if shift did not run; raw has some values in hours)
+line_stop_flag,1 if any line stop happened,binary,0/1,0 or 1,NA (shift did not run)
+workers_present,Workers on the shift,number,people,1 to 1000 on a run shift (0 if shift did not run),NA (raw uses n/a)
+paint_defect_pct,Share of painted bodies sent back for rework,number,percent,0 to 100,NA (raw uses empty cell)
+output_pct,Derived: cars_assembled / planned_cars x 100. TARGET for hypothesis pair 1,number,percent of plan,0 to about 120,NA if cars_assembled is NA
+delay_group,Derived: on_time (delay 0) or late (delay 1+ days). Splits groups for pair 1,category,none,on_time / late,NA if parts_delay_days is NA
